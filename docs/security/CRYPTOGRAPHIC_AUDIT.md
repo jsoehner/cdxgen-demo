@@ -16,8 +16,8 @@
 | Evaluation Layer | Coverage / Status | Audit Confidence Assessment |
 |---|---|---|
 | **First-Party Code (`src/`, `scripts/`)** | **100% Audited** (11 Crypto Primitive(s) Inventoried across Configuration (163), PKI/Certificate (1), Python (12), Shell (4)) | 🟢 **HIGH** (Direct AST & SAST verified) |
-| **Third-Party Supply Chain** | **98.8%** (79 of 80 dependencies cataloged) | 🟢 HIGH (Known profiles assimilated) |
-| **Overall Audit Confidence Score** | **98.8%** | 🟢 HIGH (1 unassimilated supply chain dependencies) |
+| **Third-Party Supply Chain** | **97.5%** (79 of 81 dependencies cataloged) | 🟢 HIGH (Known profiles assimilated) |
+| **Overall Audit Confidence Score** | **97.6%** | 🟢 HIGH (2 unassimilated supply chain dependencies) |
 
 | **System OS Inventory** | **Pending Update** | 🟡 **Warning** (Local OS crypto components not yet inventoried) |
 
@@ -32,13 +32,13 @@
 
 | Component / Algorithm | Type / Primitive | Key Length / Curve | Recommended Target | Provenance / Context |
 |---|---|---|---|---|
-| **`private-key@57c0c20b-24ac-4a1f-8304-3c17bd3c68f9`**<br><sub>private-key@57c0c20b-24ac-4a1f-8304-3c17bd3c68f9</sub> | related-crypto-material / private-key | 2048 | **ML-DSA-65 / SLH-DSA X.509 Certificate & KMS Key Rotation** | First-Party Code (SAST/AST)<br>`python_test/ssl_test.py` |
+| **`private-key@d4a0fb9b-b41f-433a-8b53-807b6e7cb3be`**<br><sub>private-key@d4a0fb9b-b41f-433a-8b53-807b6e7cb3be</sub> | related-crypto-material / private-key | 2048 | **ML-DSA-65 / SLH-DSA X.509 Certificate & KMS Key Rotation** | First-Party Code (SAST/AST)<br>`python_test/ssl_test.py` |
 | **`RSA-2048`**<br><sub>RSA-2048</sub> | algorithm / pke | 2048 | **ML-KEM-768 / Kyber (FIPS 203)** | First-Party Code (SAST/AST)<br>`python_test/ssl_test.py`<br><br>`demo.sh:135`<br><sub><code>echo "Filtering tomcat_bom.json for 'RSA' algorithms only:"</code></sub><br><br>`demo.sh:136`<br><sub><code>python3 ./parse_cbom.py -f "tomcat_bom.json" -a RSA \| head -n 15</code></sub><br><br>`demo.sh:146`<br><sub><code>echo "Parsing the injected CBoM for 'RSA':"</code></sub><br><br>`demo.sh:147`<br><sub><code>python3 ./parse_cbom.py -f "tomcat_demo_bom.json" -a RSA \| head -n 15</code></sub><br><br>`ubuntu_bom.json:1`<br><sub><code>{"bomFormat":"CycloneDX","specVersion":"1.7","serialNumber":"urn:uuid:3ac3954a-8cf4-4363-9ad1-a9ff6a4fcbec","version":2,</code></sub><br><br>`pqc_hybrid_service.py:36`<br><sub><code>self.legacy_sig_algorithm = "RSA-2048"</code></sub><br><br>`pqc_hybrid_service.py:80`<br><sub><code>legacy_sig = os.urandom(256)  # 2048-bit RSA signature</code></sub><br><br>`python_test/python-usages.slices.json:1`<br><sub><code>{"objectSlices":[{"code":"","fullName":"ssl_test.py:<module>","signature":"","fileName":"ssl_test.py","lineNumber":1,"co</code></sub> |
 | **`RSA-4096`**<br><sub>RSA-4096</sub> | algorithm / signature | 4096 | **ML-KEM-768 / Kyber (FIPS 203)** | First-Party Code (SAST/AST)<br>`tomcat_deep_bom.json:1`<br><sub><code>{"bomFormat":"CycloneDX","specVersion":"1.7","serialNumber":"urn:uuid:248749a8-c3e5-4230-997b-b12297daf504","version":2,</code></sub><br><br>`bom.json:1`<br><sub><code>{"bomFormat":"CycloneDX","specVersion":"1.7","serialNumber":"urn:uuid:1a8d61c0-f598-4e94-8411-4430b498eee0","version":2,</code></sub><br><br>`tomcat_bom.json:1`<br><sub><code>{"bomFormat":"CycloneDX","specVersion":"1.7","serialNumber":"urn:uuid:e6f0d6c1-f499-4f95-b899-1801b40383f6","version":2,</code></sub> |
 | **`ECDSA-P256`**<br><sub>ECDSA-P256</sub> | algorithm / signature | secp256r1 | **ML-DSA-65 / Dilithium (FIPS 204)** | First-Party Code (SAST/AST)<br>`pqc_hybrid_service.py:37`<br><sub><code>self.legacy_ecdsa_curve = "ECDSA-P256"</code></sub> |
 | **`ECDH-X25519`**<br><sub>ECDH-X25519</sub> | algorithm / key-agreement | 25519 | **ML-KEM-768 / Kyber (FIPS 203)** | First-Party Code (SAST/AST)<br>`pqc_hybrid_service.py:38`<br><sub><code>self.legacy_ecdh_curve = "X25519"</code></sub> |
-| **`cryptography (PyCA OpenSSL Asymmetric Primitives (RSA / ECDSA / Ed25519 / X25519))`**<br><sub>RSA-2048 / ECDSA-P256 / Ed25519 / X25519</sub> | signature / signature | 2048 / 256 | **Migrate asymmetric PKI/JWT workflows to OpenSSL 3.5+ ML-KEM (FIPS 203) and ML-DSA (FIPS 204)** | Assimilated Upstream CBOM: PyCA Cryptography / OpenSSL 3.x EVP Reference CBOM<br>`Dependency: cryptography@50.0.2` |
-| **`pycryptodome (Python Asymmetric & Key Exchange Primitives (RSA / ECDSA / Ed25519 / X25519))`**<br><sub>RSA-2048 / ECDSA-P256 / Ed25519 / X25519</sub> | signature / signature | 2048 / 256 | **Transition asymmetric signatures and key exchanges to ML-KEM-768 and ML-DSA-65** | Assimilated Upstream CBOM: Python Cryptographic & SSH/JOSE Library Specification<br>`Dependency: pycryptodome@4.6.0` |
+| **`cryptography (PyCA OpenSSL Asymmetric Primitives (RSA / ECDSA / Ed25519 / X25519))`**<br><sub>RSA-2048 / ECDSA-P256 / Ed25519 / X25519</sub> | signature / signature | 2048 / 256 | **Migrate asymmetric PKI/JWT workflows to OpenSSL 3.5+ ML-KEM (FIPS 203) and ML-DSA (FIPS 204)** | Assimilated Upstream CBOM: PyCA Cryptography / OpenSSL 3.x EVP Reference CBOM<br>`Dependency: cryptography@51.0.1` |
+| **`pycryptodome (Python Asymmetric & Key Exchange Primitives (RSA / ECDSA / Ed25519 / X25519))`**<br><sub>RSA-2048 / ECDSA-P256 / Ed25519 / X25519</sub> | signature / signature | 2048 / 256 | **Transition asymmetric signatures and key exchanges to ML-KEM-768 and ML-DSA-65** | Assimilated Upstream CBOM: Python Cryptographic & SSH/JOSE Library Specification<br>`Dependency: pycryptodome@4.7.0` |
 
 ### 🔒 Classical Symmetric & Digest Assets
 
@@ -49,8 +49,8 @@
 | `AES-256-GCM` | block-cipher | 256 | Quantum-Resistant (Grover's proof) | First-Party Code (SAST/AST)<br>`pqc_hybrid_service.py:41`<br>`pqc_hybrid_service.py:61` |
 | `SHA-384` | hash | 384 | Quantum-Resistant (Grover's proof) | First-Party Code (SAST/AST)<br>`pqc_hybrid_service.py:42`<br>`pqc_hybrid_service.py:58` |
 | `cookie-signature (Express Signed Cookie HMAC-SHA256 MAC)` | mac | 256 | Quantum-Resistant (Grover's proof) | Assimilated Upstream CBOM: Express Cookie HMAC-SHA256 Signing Specification<br>`Dependency: cookie-signature@1.2.2` |
-| `cryptography (PyCA OpenSSL EVP Symmetric & AEAD Suite (AES-256-GCM / ChaCha20-Poly1305 / Fernet))` | block-cipher | 256 | Quantum-Resistant (Grover's proof) | Assimilated Upstream CBOM: PyCA Cryptography / OpenSSL 3.x EVP Reference CBOM<br>`Dependency: cryptography@50.0.2` |
-| `pycryptodome (Python Symmetric AEAD & Digest Suite (AES-256-GCM / ChaCha20-Poly1305 / SHA-256))` | block-cipher | 256 | Quantum-Resistant (Grover's proof) | Assimilated Upstream CBOM: Python Cryptographic & SSH/JOSE Library Specification<br>`Dependency: pycryptodome@4.6.0` |
+| `cryptography (PyCA OpenSSL EVP Symmetric & AEAD Suite (AES-256-GCM / ChaCha20-Poly1305 / Fernet))` | block-cipher | 256 | Quantum-Resistant (Grover's proof) | Assimilated Upstream CBOM: PyCA Cryptography / OpenSSL 3.x EVP Reference CBOM<br>`Dependency: cryptography@51.0.1` |
+| `pycryptodome (Python Symmetric AEAD & Digest Suite (AES-256-GCM / ChaCha20-Poly1305 / SHA-256))` | block-cipher | 256 | Quantum-Resistant (Grover's proof) | Assimilated Upstream CBOM: Python Cryptographic & SSH/JOSE Library Specification<br>`Dependency: pycryptodome@4.7.0` |
 
 ### ⚠️ Unassimilated Third-Party Binaries & Cryptographic Blind Spots
 
@@ -58,6 +58,7 @@
 
 | Dependency Name | Version | Package URL (purl) | Status |
 |---|---|---|---|
+| `dependabot/fetch-metadata` | v3.1.0 | `pkg:github/dependabot/fetch-metadata@v3.1.0` | 🟡 Unassimilated (No upstream CBOM) |
 | `node_test` | 1.0.0 | `pkg:npm/node_test@1.0.0` | 🟡 Unassimilated (No upstream CBOM) |
 
 ### ⚛️ Post-Quantum Cryptography (PQC) Modernization Roadmap
