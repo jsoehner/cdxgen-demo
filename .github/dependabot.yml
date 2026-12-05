@@ -1,9 +1,127 @@
 version: 2
+multi-ecosystem-groups:
+  all-minor-and-patch:
+    schedule:
+      interval: weekly
+      day: monday
+      time: 06:00
+      timezone: UTC
 updates:
 - package-ecosystem: github-actions
   directory: /
   schedule:
     interval: daily
-  open-pull-requests-limit: 5
+  open-pull-requests-limit: 10
   assignees:
   - jsoehner
+  commit-message:
+    prefix: ci(deps)
+  groups:
+    gha-minor-and-patch:
+      patterns:
+      - '*'
+      update-types:
+      - minor
+      - patch
+- package-ecosystem: npm
+  directories:
+  - /node_test
+  - /node_test/node_modules/accepts
+  - /node_test/node_modules/body-parser
+  - /node_test/node_modules/body-parser/node_modules/content-type
+  - /node_test/node_modules/bytes
+  - /node_test/node_modules/call-bind-apply-helpers
+  - /node_test/node_modules/call-bound
+  - /node_test/node_modules/content-disposition
+  - /node_test/node_modules/content-type
+  - /node_test/node_modules/cookie
+  - /node_test/node_modules/cookie-signature
+  - /node_test/node_modules/debug
+  - /node_test/node_modules/depd
+  - /node_test/node_modules/dunder-proto
+  - /node_test/node_modules/ee-first
+  - /node_test/node_modules/encodeurl
+  - /node_test/node_modules/es-define-property
+  - /node_test/node_modules/es-errors
+  - /node_test/node_modules/es-object-atoms
+  - /node_test/node_modules/escape-html
+  - /node_test/node_modules/etag
+  - /node_test/node_modules/express
+  - /node_test/node_modules/finalhandler
+  - /node_test/node_modules/forwarded
+  - /node_test/node_modules/fresh
+  - /node_test/node_modules/function-bind
+  - /node_test/node_modules/get-intrinsic
+  - /node_test/node_modules/get-proto
+  - /node_test/node_modules/gopd
+  - /node_test/node_modules/has-symbols
+  - /node_test/node_modules/hasown
+  - /node_test/node_modules/http-errors
+  - /node_test/node_modules/iconv-lite
+  - /node_test/node_modules/inherits
+  - /node_test/node_modules/ipaddr.js
+  - /node_test/node_modules/is-promise
+  - /node_test/node_modules/math-intrinsics
+  - /node_test/node_modules/media-typer
+  - /node_test/node_modules/merge-descriptors
+  - /node_test/node_modules/mime-db
+  - /node_test/node_modules/mime-types
+  - /node_test/node_modules/ms
+  - /node_test/node_modules/negotiator
+  - /node_test/node_modules/object-inspect
+  - /node_test/node_modules/on-finished
+  - /node_test/node_modules/once
+  - /node_test/node_modules/parseurl
+  - /node_test/node_modules/path-to-regexp
+  - /node_test/node_modules/proxy-addr
+  - /node_test/node_modules/qs
+  - /node_test/node_modules/range-parser
+  - /node_test/node_modules/raw-body
+  - /node_test/node_modules/router
+  - /node_test/node_modules/safer-buffer
+  - /node_test/node_modules/send
+  - /node_test/node_modules/serve-static
+  - /node_test/node_modules/setprototypeof
+  - /node_test/node_modules/side-channel
+  - /node_test/node_modules/side-channel-list
+  - /node_test/node_modules/side-channel-map
+  - /node_test/node_modules/side-channel-weakmap
+  - /node_test/node_modules/statuses
+  - /node_test/node_modules/toidentifier
+  - /node_test/node_modules/type-is
+  - /node_test/node_modules/type-is/node_modules/content-type
+  - /node_test/node_modules/unpipe
+  - /node_test/node_modules/vary
+  - /node_test/node_modules/wrappy
+  multi-ecosystem-group: all-minor-and-patch
+  open-pull-requests-limit: 10
+  cooldown:
+    default-days: 4
+  assignees:
+  - jsoehner
+  commit-message:
+    prefix: chore(deps)
+  groups:
+    js-ts-updates:
+      patterns:
+      - '*'
+      update-types:
+      - minor
+      - patch
+- package-ecosystem: pip
+  directory: /
+  multi-ecosystem-group: all-minor-and-patch
+  open-pull-requests-limit: 10
+  cooldown:
+    default-days: 4
+  assignees:
+  - jsoehner
+  commit-message:
+    prefix: chore(deps)
+  groups:
+    python-updates:
+      patterns:
+      - '*'
+      update-types:
+      - minor
+      - patch
