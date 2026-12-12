@@ -2,16 +2,18 @@
   "bomFormat": "CycloneDX",
   "specVersion": "1.7",
   "total_components": 83,
-  "total_crypto_assets": 12,
-  "quantum_vulnerable_count": 5,
+  "total_crypto_assets": 16,
+  "quantum_vulnerable_count": 7,
   "pqc_ready_count": 3,
-  "symmetric_count": 4,
-  "asymmetric_total_count": 8,
-  "pqc_migration_percentage": 37.5,
-  "pqc_migration_display": "37.5%",
-  "pqc_migration_note": "(3 of 8 asymmetric primitives migrated)",
+  "symmetric_count": 6,
+  "asymmetric_total_count": 10,
+  "pqc_migration_percentage": 30.0,
+  "pqc_migration_display": "30.0%",
+  "pqc_migration_note": "(3 of 10 asymmetric primitives migrated)",
   "asset_types": {
-    "algorithm": 12
+    "algorithm": 12,
+    "block-cipher": 2,
+    "signature": 2
   },
   "algorithm_distribution": {
     "ML": 2,
@@ -23,7 +25,9 @@
     "Ed25519": 1,
     "Diffie": 1,
     "AES": 1,
-    "SHA": 2
+    "SHA": 2,
+    "AES-256-GCM": 2,
+    "RSA-2048 / ECDSA-P256 / Ed25519 / X25519": 2
   },
   "vulnerable_assets": [
     {
@@ -104,6 +108,44 @@
       "primitive": "key-agreement",
       "key_length": "N/A",
       "pqc_status": "QUANTUM-VULNERABLE"
+    },
+    {
+      "name": "cryptography (PyCA OpenSSL Asymmetric Primitives (RSA / ECDSA / Ed25519 / X25519))",
+      "component_name": "cryptography",
+      "version": "42.0.0",
+      "purl": "pkg:pypi/cryptography@42.0.0",
+      "asset_type": "signature",
+      "algorithm": "RSA-2048 / ECDSA-P256 / Ed25519 / X25519",
+      "primitive": "signature",
+      "key_length": "2048 / 256",
+      "pqc_status": "QUANTUM-VULNERABLE",
+      "confidence": "HIGH",
+      "source": "Assimilated Upstream CBOM: PyCA Cryptography / OpenSSL 3.x EVP Reference CBOM",
+      "remediation": "Migrate asymmetric PKI/JWT workflows to OpenSSL 3.5+ ML-KEM (FIPS 203) and ML-DSA (FIPS 204)",
+      "occurrences": [
+        {
+          "location": "Dependency: cryptography@42.0.0"
+        }
+      ]
+    },
+    {
+      "name": "cryptography (PyCA OpenSSL Asymmetric Primitives (RSA / ECDSA / Ed25519 / X25519))",
+      "component_name": "cryptography",
+      "version": "50.0.1",
+      "purl": "pkg:pypi/cryptography@50.0.1",
+      "asset_type": "signature",
+      "algorithm": "RSA-2048 / ECDSA-P256 / Ed25519 / X25519",
+      "primitive": "signature",
+      "key_length": "2048 / 256",
+      "pqc_status": "QUANTUM-VULNERABLE",
+      "confidence": "HIGH",
+      "source": "Assimilated Upstream CBOM: PyCA Cryptography / OpenSSL 3.x EVP Reference CBOM",
+      "remediation": "Migrate asymmetric PKI/JWT workflows to OpenSSL 3.5+ ML-KEM (FIPS 203) and ML-DSA (FIPS 204)",
+      "occurrences": [
+        {
+          "location": "Dependency: cryptography@50.0.1"
+        }
+      ]
     }
   ],
   "pqc_assets": [
@@ -238,6 +280,44 @@
       "primitive": "hash",
       "key_length": "384",
       "pqc_status": "CLASSICAL/SYMMETRIC"
+    },
+    {
+      "name": "cryptography (PyCA OpenSSL EVP Symmetric & AEAD Suite (AES-256-GCM / ChaCha20-Poly1305 / Fernet))",
+      "component_name": "cryptography",
+      "version": "42.0.0",
+      "purl": "pkg:pypi/cryptography@42.0.0",
+      "asset_type": "block-cipher",
+      "algorithm": "AES-256-GCM",
+      "primitive": "block-cipher",
+      "key_length": "256",
+      "pqc_status": "CLASSICAL/SYMMETRIC",
+      "confidence": "HIGH",
+      "source": "Assimilated Upstream CBOM: PyCA Cryptography / OpenSSL 3.x EVP Reference CBOM",
+      "remediation": "256-bit AEAD is Grover-resistant; maintain 256-bit key lengths",
+      "occurrences": [
+        {
+          "location": "Dependency: cryptography@42.0.0"
+        }
+      ]
+    },
+    {
+      "name": "cryptography (PyCA OpenSSL EVP Symmetric & AEAD Suite (AES-256-GCM / ChaCha20-Poly1305 / Fernet))",
+      "component_name": "cryptography",
+      "version": "50.0.1",
+      "purl": "pkg:pypi/cryptography@50.0.1",
+      "asset_type": "block-cipher",
+      "algorithm": "AES-256-GCM",
+      "primitive": "block-cipher",
+      "key_length": "256",
+      "pqc_status": "CLASSICAL/SYMMETRIC",
+      "confidence": "HIGH",
+      "source": "Assimilated Upstream CBOM: PyCA Cryptography / OpenSSL 3.x EVP Reference CBOM",
+      "remediation": "256-bit AEAD is Grover-resistant; maintain 256-bit key lengths",
+      "occurrences": [
+        {
+          "location": "Dependency: cryptography@50.0.1"
+        }
+      ]
     }
   ],
   "crypto_assets": [
@@ -449,10 +529,185 @@
       "primitive": "hash",
       "key_length": "384",
       "pqc_status": "CLASSICAL/SYMMETRIC"
+    },
+    {
+      "name": "cryptography (PyCA OpenSSL EVP Symmetric & AEAD Suite (AES-256-GCM / ChaCha20-Poly1305 / Fernet))",
+      "component_name": "cryptography",
+      "version": "42.0.0",
+      "purl": "pkg:pypi/cryptography@42.0.0",
+      "asset_type": "block-cipher",
+      "algorithm": "AES-256-GCM",
+      "primitive": "block-cipher",
+      "key_length": "256",
+      "pqc_status": "CLASSICAL/SYMMETRIC",
+      "confidence": "HIGH",
+      "source": "Assimilated Upstream CBOM: PyCA Cryptography / OpenSSL 3.x EVP Reference CBOM",
+      "remediation": "256-bit AEAD is Grover-resistant; maintain 256-bit key lengths",
+      "occurrences": [
+        {
+          "location": "Dependency: cryptography@42.0.0"
+        }
+      ]
+    },
+    {
+      "name": "cryptography (PyCA OpenSSL Asymmetric Primitives (RSA / ECDSA / Ed25519 / X25519))",
+      "component_name": "cryptography",
+      "version": "42.0.0",
+      "purl": "pkg:pypi/cryptography@42.0.0",
+      "asset_type": "signature",
+      "algorithm": "RSA-2048 / ECDSA-P256 / Ed25519 / X25519",
+      "primitive": "signature",
+      "key_length": "2048 / 256",
+      "pqc_status": "QUANTUM-VULNERABLE",
+      "confidence": "HIGH",
+      "source": "Assimilated Upstream CBOM: PyCA Cryptography / OpenSSL 3.x EVP Reference CBOM",
+      "remediation": "Migrate asymmetric PKI/JWT workflows to OpenSSL 3.5+ ML-KEM (FIPS 203) and ML-DSA (FIPS 204)",
+      "occurrences": [
+        {
+          "location": "Dependency: cryptography@42.0.0"
+        }
+      ]
+    },
+    {
+      "name": "cryptography (PyCA OpenSSL EVP Symmetric & AEAD Suite (AES-256-GCM / ChaCha20-Poly1305 / Fernet))",
+      "component_name": "cryptography",
+      "version": "50.0.1",
+      "purl": "pkg:pypi/cryptography@50.0.1",
+      "asset_type": "block-cipher",
+      "algorithm": "AES-256-GCM",
+      "primitive": "block-cipher",
+      "key_length": "256",
+      "pqc_status": "CLASSICAL/SYMMETRIC",
+      "confidence": "HIGH",
+      "source": "Assimilated Upstream CBOM: PyCA Cryptography / OpenSSL 3.x EVP Reference CBOM",
+      "remediation": "256-bit AEAD is Grover-resistant; maintain 256-bit key lengths",
+      "occurrences": [
+        {
+          "location": "Dependency: cryptography@50.0.1"
+        }
+      ]
+    },
+    {
+      "name": "cryptography (PyCA OpenSSL Asymmetric Primitives (RSA / ECDSA / Ed25519 / X25519))",
+      "component_name": "cryptography",
+      "version": "50.0.1",
+      "purl": "pkg:pypi/cryptography@50.0.1",
+      "asset_type": "signature",
+      "algorithm": "RSA-2048 / ECDSA-P256 / Ed25519 / X25519",
+      "primitive": "signature",
+      "key_length": "2048 / 256",
+      "pqc_status": "QUANTUM-VULNERABLE",
+      "confidence": "HIGH",
+      "source": "Assimilated Upstream CBOM: PyCA Cryptography / OpenSSL 3.x EVP Reference CBOM",
+      "remediation": "Migrate asymmetric PKI/JWT workflows to OpenSSL 3.5+ ML-KEM (FIPS 203) and ML-DSA (FIPS 204)",
+      "occurrences": [
+        {
+          "location": "Dependency: cryptography@50.0.1"
+        }
+      ]
     }
   ],
-  "assimilated_crypto_assets": [],
-  "verified_inert_components": [],
+  "assimilated_crypto_assets": [
+    {
+      "name": "cryptography (PyCA OpenSSL EVP Symmetric & AEAD Suite (AES-256-GCM / ChaCha20-Poly1305 / Fernet))",
+      "component_name": "cryptography",
+      "version": "42.0.0",
+      "purl": "pkg:pypi/cryptography@42.0.0",
+      "asset_type": "block-cipher",
+      "algorithm": "AES-256-GCM",
+      "primitive": "block-cipher",
+      "key_length": "256",
+      "pqc_status": "CLASSICAL/SYMMETRIC",
+      "confidence": "HIGH",
+      "source": "Assimilated Upstream CBOM: PyCA Cryptography / OpenSSL 3.x EVP Reference CBOM",
+      "remediation": "256-bit AEAD is Grover-resistant; maintain 256-bit key lengths",
+      "occurrences": [
+        {
+          "location": "Dependency: cryptography@42.0.0"
+        }
+      ]
+    },
+    {
+      "name": "cryptography (PyCA OpenSSL Asymmetric Primitives (RSA / ECDSA / Ed25519 / X25519))",
+      "component_name": "cryptography",
+      "version": "42.0.0",
+      "purl": "pkg:pypi/cryptography@42.0.0",
+      "asset_type": "signature",
+      "algorithm": "RSA-2048 / ECDSA-P256 / Ed25519 / X25519",
+      "primitive": "signature",
+      "key_length": "2048 / 256",
+      "pqc_status": "QUANTUM-VULNERABLE",
+      "confidence": "HIGH",
+      "source": "Assimilated Upstream CBOM: PyCA Cryptography / OpenSSL 3.x EVP Reference CBOM",
+      "remediation": "Migrate asymmetric PKI/JWT workflows to OpenSSL 3.5+ ML-KEM (FIPS 203) and ML-DSA (FIPS 204)",
+      "occurrences": [
+        {
+          "location": "Dependency: cryptography@42.0.0"
+        }
+      ]
+    },
+    {
+      "name": "cryptography (PyCA OpenSSL EVP Symmetric & AEAD Suite (AES-256-GCM / ChaCha20-Poly1305 / Fernet))",
+      "component_name": "cryptography",
+      "version": "50.0.1",
+      "purl": "pkg:pypi/cryptography@50.0.1",
+      "asset_type": "block-cipher",
+      "algorithm": "AES-256-GCM",
+      "primitive": "block-cipher",
+      "key_length": "256",
+      "pqc_status": "CLASSICAL/SYMMETRIC",
+      "confidence": "HIGH",
+      "source": "Assimilated Upstream CBOM: PyCA Cryptography / OpenSSL 3.x EVP Reference CBOM",
+      "remediation": "256-bit AEAD is Grover-resistant; maintain 256-bit key lengths",
+      "occurrences": [
+        {
+          "location": "Dependency: cryptography@50.0.1"
+        }
+      ]
+    },
+    {
+      "name": "cryptography (PyCA OpenSSL Asymmetric Primitives (RSA / ECDSA / Ed25519 / X25519))",
+      "component_name": "cryptography",
+      "version": "50.0.1",
+      "purl": "pkg:pypi/cryptography@50.0.1",
+      "asset_type": "signature",
+      "algorithm": "RSA-2048 / ECDSA-P256 / Ed25519 / X25519",
+      "primitive": "signature",
+      "key_length": "2048 / 256",
+      "pqc_status": "QUANTUM-VULNERABLE",
+      "confidence": "HIGH",
+      "source": "Assimilated Upstream CBOM: PyCA Cryptography / OpenSSL 3.x EVP Reference CBOM",
+      "remediation": "Migrate asymmetric PKI/JWT workflows to OpenSSL 3.5+ ML-KEM (FIPS 203) and ML-DSA (FIPS 204)",
+      "occurrences": [
+        {
+          "location": "Dependency: cryptography@50.0.1"
+        }
+      ]
+    }
+  ],
+  "verified_inert_components": [
+    {
+      "name": "cffi",
+      "version": "2.1.1",
+      "purl": "pkg:pypi/cffi@2.1.1",
+      "confidence": "HIGH",
+      "source": "Verified Cryptographically Inert (Media Decoding, EXIF, Geocoding, FFI & CLI Formatting)"
+    },
+    {
+      "name": "pycparser",
+      "version": "3.0",
+      "purl": "pkg:pypi/pycparser@3.0",
+      "confidence": "HIGH",
+      "source": "Verified Cryptographically Inert (Media Decoding, EXIF, Geocoding, FFI & CLI Formatting)"
+    },
+    {
+      "name": "typing-extensions",
+      "version": "4.16.0",
+      "purl": "pkg:pypi/typing-extensions@4.16.0",
+      "confidence": "HIGH",
+      "source": "Verified Cryptographically Inert (Media Decoding, EXIF, Geocoding, FFI & CLI Formatting)"
+    }
+  ],
   "unassimilated_dependencies": [
     {
       "name": "express",
@@ -1247,37 +1502,9 @@
       ]
     },
     {
-      "name": "cryptography",
-      "version": "42.0.0",
-      "purl": "pkg:pypi/cryptography@42.0.0",
-      "type": "library",
-      "hashes": []
-    },
-    {
       "name": "pycryptodome",
       "version": "3.20.0",
       "purl": "pkg:pypi/pycryptodome@3.20.0",
-      "type": "library",
-      "hashes": []
-    },
-    {
-      "name": "cffi",
-      "version": "2.1.1",
-      "purl": "pkg:pypi/cffi@2.1.1",
-      "type": "library",
-      "hashes": []
-    },
-    {
-      "name": "pycparser",
-      "version": "3.0",
-      "purl": "pkg:pypi/pycparser@3.0",
-      "type": "library",
-      "hashes": []
-    },
-    {
-      "name": "cryptography",
-      "version": "50.0.1",
-      "purl": "pkg:pypi/cryptography@50.0.1",
       "type": "library",
       "hashes": []
     },
@@ -1290,13 +1517,13 @@
     }
   ],
   "confidence_metrics": {
-    "total_dependencies": 72,
-    "verified_dependencies_count": 0,
-    "unassimilated_dependencies_count": 72,
-    "coverage_percentage": 0.0,
-    "confidence_score": 1.4,
+    "total_dependencies": 73,
+    "verified_dependencies_count": 4,
+    "unassimilated_dependencies_count": 68,
+    "coverage_percentage": 5.5,
+    "confidence_score": 6.8,
     "confidence_rating": "LOW",
     "confidence_badge": "\ud83d\udd34 LOW",
-    "os_inventory_status": "Updated"
+    "os_inventory_status": "Not Updated"
   }
 }
